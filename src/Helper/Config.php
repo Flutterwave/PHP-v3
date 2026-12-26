@@ -47,7 +47,8 @@ class Config implements ConfigInterface
         $this->http = new Client(['base_uri' => EnvVariables::BASE_URL, 'timeout' => 60 ]);
         $log = new Logger('Flutterwave/PHP');
         $this->logger = $log;
-        $log->pushHandler(new RotatingFileHandler(__DIR__ . "../../../../../../" . self::LOG_FILE_NAME, 90));
+        $logDir = LogPath::resolve(dirname(__DIR__, 5));
+        $log->pushHandler(new RotatingFileHandler($logDir . '/' . self::LOG_FILE_NAME, 90));
     }
 
     public static function setUp(string $secretKey, string $publicKey, string $enc, string $env): ConfigInterface

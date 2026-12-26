@@ -77,6 +77,8 @@ FLW_ENV='staging/production'
 FLW_LOG_DIR=logs
 ```
 
+`FLW_LOG_DIR` sets where the SDK writes its log files. A relative path is resolved from the project root. If your project root is publicly served, use an absolute path outside it, e.g. `FLW_LOG_DIR=/var/log/flutterwave`.
+
 ### Render Payment Modal
 
 The SDK provides two easy methods of accepting collections via the popular payment modal. [Learn more](#)
