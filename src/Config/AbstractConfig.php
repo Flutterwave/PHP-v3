@@ -26,7 +26,7 @@ abstract class AbstractConfig
     public const ENV = 'ENV';
     public const DEFAULT_PREFIX = 'FW_PHP';
     public const LOG_FILE_NAME = 'flutterwave-php.log';
-    public Logger $logger;
+    public LoggerInterface $logger;
     protected string $secret;
     protected string $public;
     public SignozServiceLogger $signoz;

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Flutterwave\Config;
 
 use Flutterwave\Contract\ConfigInterface;
+use Flutterwave\Helper\LogPath;
 use GuzzleHttp\Client;
 use Monolog\Handler\RotatingFileHandler;
 use Monolog\Logger;
@@ -34,8 +35,7 @@ final class PackageConfig extends AbstractConfig implements ConfigInterface
                 $vendorPath = dirname(__DIR__, 4);
                 $rootPath = dirname($vendorPath);
 
-                $logSubDir = $_ENV['FLW_LOG_DIR'] ?? 'logs';
-                $logDir = $rootPath . DIRECTORY_SEPARATOR . $logSubDir;
+                $logDir = LogPath::resolve($rootPath);
 
                 if (!is_dir($logDir)) {
                     if (!mkdir($logDir, 0775, true) && !is_dir($logDir)) {
